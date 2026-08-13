@@ -1,107 +1,104 @@
-# 📋 LifeLedger – AI-Powered Personal Life Management Platform
+# 📋 LifeLedger
 
-LifeLedger is a modern, premium personal life management platform designed to serve as a centralized digital command center. Inspired by the clean, minimal aesthetic of Notion, Stripe, and Linear, LifeLedger consolidates every major aspect of daily life—from financial analytics and health metrics to travel schedules and secure documents—into a cohesive, responsive dashboard powered by AI insights.
+> **Your AI-Powered Personal Command Center.** A premium, modern dashboard designed to unify and simplify daily life management.
+
+LifeLedger is a digital command center built to streamline personal organization, financial tracking, health metrics, and secure document storage. Inspired by the clean, minimal interfaces of modern platforms like Linear and Stripe, LifeLedger combines a glassmorphic aesthetic with intelligent AI assistance to turn raw logs into actionable daily insights.
 
 ---
 
 ## 🌟 Key Benefits
 
-- **All-in-One Command Center**: Eliminate the fragmentation of using separate apps for finance, calendar, health, travel, and documents.
-- **AI-Powered Insights**: Get natural language answers directly from your logged personal data (e.g., spending trends, weight tracking, upcoming plans).
-- **Interactive Visualizations**: Interactive Recharts render your financial cash flow and weight trends, turning raw logs into actionable intelligence.
-- **Linear-Style Fast Navigation**: Instantly find transactions, events, trips, documents, or medical records with a global `Ctrl + K` search palette.
-- **Secure Cloud Storage**: Safely store bills, tickets, and medical reports with integrated cloud-based document management.
+*   **Single Source of Truth:** Consolidate your calendars, finances, fitness logs, and files into one centralized interface.
+*   **AI-Driven Intelligence:** Talk directly to your data. LifeLedger uses natural language processing to answer queries about spending habits, health patterns, and itineraries.
+*   **Visual Analytics:** Make sense of data instantly using interactive charts powered by Recharts (cash flow trends, expense breakdowns, weight tracking).
+*   **Keyboard-First Navigation:** Use the global command palette (`Ctrl + K` / `Cmd + K`) to navigate features and search records instantly.
+*   **Secure Document Storage:** Upload and retrieve files (receipts, health records, travel documents) with secure cloud integrations.
 
 ---
 
-## 🚀 Core Features & Modules
+## 🛠️ System Architecture & Implementation
 
-### 1. 📊 Centralized Dashboard
-- A unified control center presenting a quick greeting, health indexes, financial summaries, upcoming travel, and pending calendar events.
-- Responsive widgets linking to dedicated feature areas.
+LifeLedger is built using the **MERN** stack (MongoDB, Express, React, Node.js) with a decoupled client-server architecture.
 
-### 2. 🩺 Health & Wellness Tracker
-- **Weight Log**: Log weight entries and view interactive progress graphs.
-- **BMI Calculator**: Automatic BMI assessment based on height and weight.
-- **Family Health Records**: Keep track of health metrics and records for family members.
+```mermaid
+graph TD
+    Client[React SPA Client] -->|HTTP / JSON Web Tokens| Server[Express API Server]
+    Server -->|Mongoose ODM| DB[(MongoDB Atlas)]
+    Server -->|SDK| Cloudinary[(Cloudinary Storage)]
+    Server -->|API Queries| Gemini[Gemini AI Engine]
+```
 
-### 3. 🍎 Nutrition & Calorie Tracking
-- Log food intake, daily calories, and macronutrient targets (protein, carbs, fats).
-- Search and log meals to stay on top of daily nutritional goals.
+### Backend Services & Integrations
+*   **Express REST API:** Handles data modeling, user authentication, and secure request routing.
+*   **MongoDB Atlas:** Document-based storage hosting structured user records (transactions, events, nutrition logs).
+*   **Cloudinary Storage:** Securely hosts binary files and documents uploaded via server-side middleware.
+*   **Gemini AI Engine:** Decodes natural language queries against user collections to serve analytical responses.
 
-### 4. 💳 Financial Command (Flagship Module)
-- Record income, expenses, and savings records.
-- Rich visualization using Recharts:
-  - Cash flow line graphs
-  - Expense category pie charts
-  - Monthly comparison bar charts
-- Interactive ledger for editing and deleting financial transactions.
+---
 
-### 5. ✈️ Travel Planner & Coordinator
-- Create detailed trips complete with flight details, hotel information, and personal packing checklists.
-- Dynamic travel timelines mapping out the progression of itineraries.
+## 🚀 Features & Modules
 
-### 6. 📅 Event Calendar
-- Manage appointments, family birthdays, meetings, and personal tasks.
-- Keep track of upcoming event alerts and count-downs.
+### 📊 Consolidated Dashboard
+*   Get a high-level overview of your day, containing active wellness statistics, financial metrics, upcoming travel, and calendar events in real-time.
 
-### 7. 📁 Secure Document Manager
-- Cloud-based document storage integrated with **Cloudinary**.
-- Upload, categorize, and preview receipts, tickets, medical reports, and certificates.
+### 💳 Financial Analytics (Flagship)
+*   Log income, expenses, and savings targets.
+*   Filter, edit, and delete transactions using an interactive ledger.
+*   Visualize financial health with responsive charts (Cash Flow, Categories, Monthly comparisons).
 
-### 8. 🔄 Unit Converter Hub
-- Fast conversion for common units: Length, Weight, Area, Volume, Temperature.
-- Integrated live **currency converter** fetching real-time exchange rates.
+### 🩺 Health & Wellness Tracker
+*   Log weight variations and calculate BMI.
+*   Track historical health trends with progression graphs.
+*   Manage profiles and vital records for family members.
 
-### 9. 🤖 AI Life Assistant
-- A natural-language assistant powered by Gemini / OpenAI.
-- Query your own data seamlessly (e.g., *"How much did I spend on groceries this month?"* or *"What is my average weight this week?"*).
+### 🍎 Calorie & Nutrition Diary
+*   Record meals, calorie counts, and macronutrients (proteins, carbs, fats).
+*   Keep daily totals synchronized against health goals.
 
-### 10. 🔍 Global Command Palette (`Ctrl + K`)
-- Instant keyboard-driven lookup matching transactions, events, documents, and trips.
+### ✈️ Travel Coordinator
+*   Plan complete itineraries including flights, lodging details, and checklist items.
+*   Interactive timeline view mapping out trip progression.
+
+### 📅 Event Calendar
+*   Schedule, categorize, and count down to important appointments, deadlines, and tasks.
+
+### 📁 Secure Document Manager
+*   Upload documents (tickets, prescriptions, receipts) directly through a drag-and-drop system connected to Cloudinary.
+
+### 🔄 Utility Hub
+*   Live converter for temperature, area, volume, length, and weight.
+*   Currency converter utilizing real-time exchange rates.
 
 ---
 
 ## 💻 Tech Stack
 
-### Frontend
-- **Framework**: React (Vite-powered for lightning-fast HMR)
-- **Styling**: Tailwind CSS & Vanilla CSS (custom glassmorphism & premium dark mode transitions)
-- **State Management & Routing**: React Router DOM, React Hooks
-- **Charts & Graphs**: Recharts (fully responsive, HSL custom palette)
-- **Icons**: React Icons (lucide/feather family)
-
-### Backend
-- **Runtime**: Node.js
-- **Framework**: Express.js
-- **Authentication**: JSON Web Tokens (JWT) & bcrypt password hashing
-- **File Upload Middleware**: Multer & Cloudinary SDK
-
-### Database & Storage
-- **Database**: MongoDB (Object modeling via Mongoose)
-- **Cloud Database hosting**: MongoDB Atlas
-- **Cloud Storage**: Cloudinary (Secure document hosting)
+| Layer | Technologies |
+| :--- | :--- |
+| **Frontend** | React, Vite, Tailwind CSS, Recharts, React Icons, React Router DOM |
+| **Backend** | Node.js, Express.js, JWT, bcrypt, Multer |
+| **Storage & Services** | MongoDB (Atlas), Cloudinary API, Gemini AI API |
 
 ---
 
-## 🛠️ Project Structure
+## 📂 Project Structure
 
 ```text
 LifeLedger/
-├── client/                 # Frontend React + Vite Application
+├── client/                 # React Frontend (Vite)
 │   ├── src/
-│   │   ├── components/     # Reusable modules (Health, Finance, Calendar, AI, etc.)
-│   │   ├── App.jsx         # Main layout & route controller
-│   │   └── index.css       # Core typography, HSL variables, and global styles
+│   │   ├── components/     # Feature components (Finance, AI, Health, etc.)
+│   │   ├── App.jsx         # Routes & layout definition
+│   │   └── index.css       # Design tokens, typography & CSS animations
 │   └── package.json
 │
-└── server/                 # Backend Node.js + Express API
+└── server/                 # Express Backend API
     ├── src/
-    │   ├── controllers/    # API controllers containing business logic
-    │   ├── models/         # MongoDB Mongoose schemas
-    │   ├── routes/         # Express endpoint definitions
-    │   ├── middleware/     # JWT authentication & Multer configuration
-    │   └── server.js       # Entry point
+    │   ├── controllers/    # Route controllers & database logic
+    │   ├── models/         # Mongoose Schemas (User, Transaction, etc.)
+    │   ├── routes/         # API Endpoint routes
+    │   ├── middleware/     # Auth checks & file processing middleware
+    │   └── server.js       # App entrypoint
     └── package.json
 ```
 
@@ -110,53 +107,53 @@ LifeLedger/
 ## ⚙️ Installation & Setup
 
 ### Prerequisites
-- [Node.js](https://nodejs.org/) (v16+ recommended)
-- [MongoDB](https://www.mongodb.com/) (Local instance or Atlas Connection URI)
-- Cloudinary credentials (for document upload support)
-- Gemini API or OpenAI API Key (for the AI Assistant module)
+*   **Node.js** (v18+ recommended)
+*   **MongoDB Atlas** account or local MongoDB instance
+*   **Cloudinary** account credentials
+*   **Gemini API Key**
 
-### 1. Clone the repository
+### 1. Clone & Install
 ```bash
 git clone https://github.com/your-username/LifeLedger.git
 cd LifeLedger
 ```
 
-### 2. Configure Backend Environment
-Navigate to the `server` directory and create a `.env` file:
+### 2. Configure & Run Backend
+Navigate to the `/server` folder and create a `.env` file:
 ```bash
 cd server
 ```
 
-Create a `.env` file with the following variables:
+Define the following environment variables:
 ```env
 PORT=5000
-MONGO_URI=mongodb+srv://your-username:your-password@cluster.mongodb.net/lifeledger
-JWT_SECRET=your_jwt_secret_key
-CLOUDINARY_CLOUD_NAME=your_cloudinary_name
-CLOUDINARY_API_KEY=your_cloudinary_key
-CLOUDINARY_API_SECRET=your_cloudinary_secret
+MONGO_URI=mongodb+srv://<username>:<password>@<cluster>.mongodb.net/lifeledger
+JWT_SECRET=your_jwt_signing_secret
+CLOUDINARY_CLOUD_NAME=your_cloudinary_cloud_name
+CLOUDINARY_API_KEY=your_cloudinary_api_key
+CLOUDINARY_API_SECRET=your_cloudinary_api_secret
 GEMINI_API_KEY=your_gemini_api_key
 ```
 
-Install dependencies and start the backend:
+Install dependencies and boot the service:
 ```bash
 npm install
 npm start
 ```
 
-### 3. Configure Frontend
-Open a new terminal window, navigate to the `client` directory:
+### 3. Configure & Run Frontend
+In a separate terminal window, open the `/client` directory:
 ```bash
 cd client
 npm install
 npm run dev
 ```
 
-The application will be running locally at `http://localhost:5173`. Make sure the backend server running on port `5000` is active so that frontend API calls succeed.
+The application will be served locally at `http://localhost:5173`. Make sure the Express API on port `5000` is active.
 
 ---
 
-## 🎨 UI/UX Philosophy & Design System
-- **Dark Mode First**: Tailored using Zinc HSL color palettes (`Zinc 950` background, `Zinc 900` cards, `Zinc 800` borders).
-- **Glassmorphism**: Subtle translucent backgrounds, shadows, and crisp border lines that deliver a premium, Apple-like user experience.
-- **Responsiveness**: Fully fluid design utilizing media queries, responsive grids, and flexible cards ensuring usability on desktop, tablet, and mobile displays.
+## 🎨 UI/UX Design System
+*   **Dark Mode First:** Crafted utilizing a custom Zinc-based design palette.
+*   **Glassmorphism:** Uses translucent backgrounds, soft dropshadows, and ultra-thin borders for a clean desktop dashboard feel.
+*   **Fully Responsive:** Layouts automatically scale from desktop resolutions down to mobile screens.
